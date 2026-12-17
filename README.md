@@ -1,48 +1,43 @@
-# agenticoslabs.dev
+# Agentic OS Labs
 
-Source for the public homepage of **Agentic OS Labs** — an operating system for agents that can be trusted with real work.
+**An operating system for agents that can be trusted with real work.**
 
-## Live
+Agents can already write code, browse the web and run commands. What they lack is the infrastructure to be trusted with consequential work: authority scoped to a task, budgets that bind at the moment of action, continuity across waits, and a durable record of what changed in the world.
 
-- **Production:** <https://www.agenticoslabs.dev/>
-- **Apex:** <https://agenticoslabs.dev/> — redirects to `www`
-- **Organization:** <https://github.com/agentic-os-labs>
+Agentic OS Labs is building that layer.
 
-## About the page
+## The gap
 
-A single-page introduction to the company and the systems it is building:
+Today’s operating systems were designed for applications people drive directly. Agents are a different workload: they wait, retry, delegate, spend and act on our behalf. Bolted onto an app model, the important questions stay unanswered.
 
-- **The gap** — why agents need bounded authority, cost control, and a durable record of their effects.
-- **The model** — Task, Lease, Effect, and Continuity as the four primitives of accountable autonomy.
-- **Workflows** — software delivery, desktop and web work, and running a real operation.
-- **Projects** — Agentic OS, Tessera, and Workspace.
+- **Permissions stop at the app.** Install-time scopes describe an app, not a task. Authority should be bound to intent, scope and time — and weaken whenever it is delegated.
+- **Costs are metered, not bounded.** An agent loop can multiply its spend before anyone notices. Budgets belong to the task and must be enforced when an action is taken.
+- **Actions are logged, not recorded.** Traces show calls. They do not say what changed, who authorised it, or how to undo it.
 
-## Stack
+The missing layer is not a better model. It is trust infrastructure.
 
-Hand-written HTML and CSS: no framework, no JavaScript runtime, no build step, and no package dependencies. The page consists of one HTML document and one stylesheet, with an SVG favicon and Organization JSON-LD for search engines.
+## The model
 
-| File | Purpose |
+Agentic OS puts the task at the centre and makes authority, cost and consequences first-class parts of the runtime.
+
+| Primitive | What it means |
 | --- | --- |
-| `index.html` | Page content, accessibility markup, metadata, and structured data |
-| `styles.css` | Design tokens, layout, responsive rules, and visual treatment |
-| `favicon.svg` | Site icon |
-| `CNAME`, `.nojekyll` | Legacy GitHub Pages configuration; production is served by Vercel |
+| **Task** | Work is a scoped, budgeted, resumable and attributable unit — not a chat. |
+| **Lease** | Capabilities are granted per task, not per app. A subagent inherits a strictly weaker lease. |
+| **Effect** | File writes, commands, API calls, messages and desktop actions cross one recorded seam, with a declared compensation where reversibility is possible. |
+| **Continuity** | A parked task holds no inference, tool or attention capacity. Its state, context and memory outlive the session and the machine. |
 
-## Local preview
+## What we are building
 
-Serve the repository root with any static file server, then open <http://localhost:8000>:
+- **Agentic OS** *(in design)* — the runtime and control plane: task scheduling, capability providers, scoped leases, budgets, effect ledger, approvals and continuity.
+- **Tessera** *(in design)* — the context and memory layer: makes large tool output searchable and analysable, preserves provenance, and resumes bounded state across sessions.
+- **Workspace** *(planned)* — a fast native editor and agent workspace where the runtime meets code and everyday work.
 
-```sh
-python -m http.server 8000
-```
+Code is where we prove the model first, but the task, the lease and the effect ledger do not depend on what the work is. The same runtime is intended for software delivery, desktop and web work, and real operations. One lease, one budget, one record — wherever the effect lands.
 
-Opening `index.html` directly via `file://` may not load the root-relative stylesheet and favicon.
+## Built in the open
 
-## Editing and deployment
+Everything here is early. Design notes, specifications, source and tests are published as they become ready.
 
-Edit `index.html` or `styles.css`, then commit and push to `main`. Vercel deploys the repository root automatically; there is no build command or output directory.
-
-- `https://www.agenticoslabs.dev/` is the primary URL.
-- `https://agenticoslabs.dev/` redirects to it.
-- Keep the canonical link, `og:url`, and JSON-LD `url` pointed at `https://www.agenticoslabs.dev/`.
-- DNS is managed in Cloudflare; the custom domain and redirect are configured in the Vercel project.
+- Website: [agenticoslabs.dev](https://agenticoslabs.dev/)
+- GitHub: [github.com/agentic-os-labs](https://github.com/agentic-os-labs)
