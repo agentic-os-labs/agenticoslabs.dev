@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentic OS Labs — an operating system for agents</title>
+  <meta name="description" content="An operating system for agents that can be trusted with real work. Scoped authority, budgets, continuity and a record of every effect.">
+  <meta name="theme-color" content="#080a0c">
+  <link rel="canonical" href="https://agenticoslabs.dev/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Agentic OS Labs">
+  <meta property="og:title" content="Agentic OS Labs — an operating system for agents">
+  <meta property="og:description" content="Scoped authority, budgets, continuity and a record of every effect.">
+  <meta property="og:url" content="https://agenticoslabs.dev/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Agentic OS Labs">
+  <meta name="twitter:description" content="An operating system for agents that can be trusted with real work.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Agentic OS Labs",
+    "url": "https://agenticoslabs.dev/",
+    "sameAs": ["https://github.com/agentic-os-labs"],
+    "description": "An operating system for agents that can be trusted with real work."
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Agentic OS Labs home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M10 23V10l6 9 6-9v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Agentic OS Labs</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#gap">The gap</a>
+        <a href="#model">The model</a>
+        <a href="#workflows">Workflows</a>
+        <a href="#projects">Projects</a>
+      </nav>
+
+      <a class="btn btn-small header-cta" href="https://github.com/agentic-os-labs" target="_blank" rel="noopener">
+        GitHub <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Open · early · built in public</p>
+          <h1>An operating system for agents that can be <span class="accent">trusted with real work.</span></h1>
+          <p class="lede">
+            Agents can already write code, browse the web and run commands. Agentic OS gives them
+            what an operating system gives programs — scoped authority, budgets, continuity and a
+            record of every effect — so they can be handed real work, not just prompts.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#model">See the model <span aria-hidden="true">↓</span></a>
+            <a class="btn" href="https://github.com/agentic-os-labs" target="_blank" rel="noopener">
+              Explore on GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <dl class="hero-facts">
+            <div><dt>Primitive</dt><dd>Task</dd></div>
+            <div><dt>Authority</dt><dd>Lease</dd></div>
+            <div><dt>Record</dt><dd>Effect</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual" role="img" aria-label="Preview of an agent task with a lease, a budget and a recorded effect ledger">
+          <div class="task-card">
+            <div class="task-head">
+              <span class="mono label">task://reconcile-8341</span>
+              <span class="chip chip-live">running</span>
+            </div>
+            <div class="task-id">Reconcile inbound invoice</div>
+
+            <ul class="lease-list">
+              <li><span>repo</span><code>ledger/invoices</code></li>
+              <li><span>tools</span><code>read · parse · sql</code></li>
+              <li><span>budget</span><code>$0.30 of $1.00</code></li>
+            </ul>
+
+            <div class="phase">
+              <span class="mono">phase</span>
+              <div class="phase-steps">
+                <span class="done">decode</span><span class="active">act</span><span>wait</span><span>store</span>
+              </div>
+            </div>
+
+            <ul class="effect-list">
+              <li><span class="ok" aria-hidden="true">✓</span> read invoice.pdf <span class="muted">· recorded</span></li>
+              <li><span class="ok" aria-hidden="true">✓</span> parse line items <span class="muted">· recorded</span></li>
+              <li><span class="spark" aria-hidden="true">→</span> wait for approval <span class="muted">· human</span></li>
+            </ul>
+
+            <div class="task-foot">
+              <span>3 effects</span>
+              <span>undo available</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gap">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker"><span>01</span> The gap</p>
+          <h2>Agents are ready to do the work.<br>The operating system isn’t ready for them.</h2>
+          <p class="section-lede">
+            Today’s OS was designed for applications people drive directly. Agents are a different
+            workload — they wait, retry, delegate, spend and act on our behalf. Bolted onto an app
+            model, the important questions stay unanswered.
+          </p>
+        </div>
+
+        <div class="gap-grid">
+          <article class="gap-card">
+            <span class="num">01</span>
+            <h3>Permissions stop at the app</h3>
+            <p>Install-time scopes describe an app, not a task. Agents need authority bound to intent,
+              scope and time — and weaker authority whenever it is delegated.</p>
+          </article>
+          <article class="gap-card">
+            <span class="num">02</span>
+            <h3>Costs are metered, not bounded</h3>
+            <p>An agent loop can multiply its spend before anyone notices. Budgets belong to the
+              task, enforced at the moment an action is taken.</p>
+          </article>
+          <article class="gap-card">
+            <span class="num">03</span>
+            <h3>Actions are logged, not recorded</h3>
+            <p>Traces show calls. They don’t say what changed in the world, who authorised it, or
+              how to undo it. Agents need an effect record, not a transcript.</p>
+          </article>
+        </div>
+
+        <p class="pull-quote">“The missing layer is not a better model. It is trust infrastructure.”</p>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="model">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker"><span>02</span> The model</p>
+          <h2>Four primitives for accountable autonomy.</h2>
+          <p class="section-lede">
+            Agentic OS puts the task at the centre and makes authority, cost and consequences
+            first-class parts of the runtime.
+          </p>
+        </div>
+
+        <div class="primitive-grid">
+          <article class="primitive">
+            <div class="primitive-top">
+              <span class="primitive-id">01 / Task</span>
+              <span class="primitive-step">primitive</span>
+            </div>
+            <h3>Work is a task, not a chat.</h3>
+            <p>An agent task is scoped, budgeted, resumable and attributable. It can park without
+              holding capacity and resume with its context intact.</p>
+            <pre><code>task.run(intent, {
+  acceptance: [ ... ],
+  budget: "$1.00"
+})</code></pre>
+          </article>
+
+          <article class="primitive">
+            <div class="primitive-top">
+              <span class="primitive-id">02 / Lease</span>
+              <span class="primitive-step">authority</span>
+            </div>
+            <h3>Authority is explicit and narrows.</h3>
+            <p>Capabilities are granted per task as leases — not per app at install time. A
+              subagent inherits a strictly weaker lease.</p>
+            <pre><code>lease = grant(task, {
+  paths, tools, time
+})
+delegate(lease, narrower)</code></pre>
+          </article>
+
+          <article class="primitive">
+            <div class="primitive-top">
+              <span class="primitive-id">03 / Effect</span>
+              <span class="primitive-step">record</span>
+            </div>
+            <h3>Every effect crosses one seam.</h3>
+            <p>File writes, commands, API calls, messages and desktop actions are checked, journaled
+              and — where possible — reversible, with a declared compensation.</p>
+            <pre><code>effects.append({
+  what, input,
+  reversible, compensation
+})</code></pre>
+          </article>
+
+          <article class="primitive">
+            <div class="primitive-top">
+              <span class="primitive-id">04 / Continuity</span>
+              <span class="primitive-step">state</span>
+            </div>
+            <h3>Idle is free. Work survives.</h3>
+            <p>A parked task holds no inference, tool or attention capacity. Its state, context and
+              memory outlive the session and the machine.</p>
+            <pre><code>park(task)  // holds nothing
+resume(task, context)</code></pre>
+          </article>
+        </div>
+
+        <div class="stack">
+          <h3 class="stack-title">The shape of the system</h3>
+          <div class="stack-rows">
+            <div class="stack-row">
+              <span class="stack-label">Surfaces</span>
+              <p>Code · Work · domain applications</p>
+            </div>
+            <div class="stack-row">
+              <span class="stack-label">Agentic OS</span>
+              <p>Tasks · phases · leases · budgets · effect ledger · approvals · continuity</p>
+            </div>
+            <div class="stack-row">
+              <span class="stack-label">Providers</span>
+              <p>Inference · tools · execution · storage · human attention</p>
+            </div>
+            <div class="stack-row">
+              <span class="stack-label">Substrate</span>
+              <p>Local machine + cloud — the same contract on both</p>
+            </div>
+          </div>
+          <p class="stack-note">One runtime. Every effect governed, recorded and, where possible, reversible.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="workflows">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker"><span>03</span> Workflows</p>
+          <h2>One runtime. Every kind of work.</h2>
+          <p class="section-lede">
+            Code is where we prove the model first — but the task, the lease and the effect
+            ledger do not care what the work is. The same base serves every workflow.
+          </p>
+        </div>
+
+        <div class="workflow-grid">
+          <article class="workflow-card">
+            <span class="tag">Code</span>
+            <h3>Build and ship software</h3>
+            <p>An agent edits a repository, runs tests, opens a diff and stops at the boundary of
+              its lease.</p>
+          </article>
+          <article class="workflow-card">
+            <span class="tag">Work</span>
+            <h3>Act on the desktop and the web</h3>
+            <p>Files, browsers, messages and local apps — capabilities of the same runtime, under
+              the same budget and record.</p>
+          </article>
+          <article class="workflow-card">
+            <span class="tag">Apps</span>
+            <h3>Run a real operation</h3>
+            <p>Invoice processing, research, triage: each is an application installed as a grant,
+              not a new platform.</p>
+          </article>
+        </div>
+
+        <p class="note">Same lease. Same budget. Same record — whether the effect lands in a repository, a browser or your desktop.</p>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker"><span>04</span> Projects</p>
+          <h2>What we’re building.</h2>
+          <p class="section-lede">
+            Everything here is early. Specs, source and tests are published as they become ready.
+          </p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-top">
+              <h3>Agentic OS</h3>
+              <span class="status">In design</span>
+            </div>
+            <p>The runtime and control plane: task scheduling, capability providers, scoped leases,
+              budgets, effect ledger, approvals and continuity.</p>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <h3>Tessera</h3>
+              <span class="status">In design</span>
+            </div>
+            <p>The context and memory layer: captures large tool output, makes it searchable and
+              analysable, preserves provenance and resumes bounded state across sessions.</p>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <h3>Workspace</h3>
+              <span class="status">Planned</span>
+            </div>
+            <p>A fast native editor and agent workspace where the runtime meets code and everyday
+              work.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap cta-inner">
+        <p class="kicker"><span>05</span> Built in the open</p>
+        <h2>Follow the build.</h2>
+        <p>Design notes, specifications and code are published as they become ready.</p>
+        <div class="actions actions-center">
+          <a class="btn btn-primary" href="https://github.com/agentic-os-labs" target="_blank" rel="noopener">
+            Agentic OS Labs on GitHub <span aria-hidden="true">↗</span>
+          </a>
+          <a class="btn" href="https://github.com/agentic-os-labs/.github" target="_blank" rel="noopener">
+            Read the org profile
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href="#top">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M10 23V10l6 9 6-9v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Agentic OS Labs</span>
+      </a>
+      <p class="footer-note">© 2026 Agentic OS Labs · Built in the open</p>
+    </div>
+  </footer>
+</body>
+</html>
